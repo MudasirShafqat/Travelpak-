@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TravelPak Local Assets | Explore the Beauty of Pakistan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --pine: #0B3B2E;
+            --pine2: #0E4A3A;
+            --lake: #1D6F72;
+            --lake2: #E6F2F1;
+            --lake-text: #0F4A4C;
+            --gold: #E89F3C;
+            --gold2: #FFF3DE;
+            --gold-text: #8A5A0E;
+            --gold-border: #F5D9A8;
+            --mist: #F7F9F8;
+            --surface: #FFFFFF;
+            --surface-soft: #FBFDFC;
+            --ink: #0B3B2E;
+            --muted: #667A74;
+            --line: #E7EDEB;
+            --pill-text: #3E524C;
+            --white: #fff;
+            --shadow: 0 10px 30px rgba(11, 59, 46, .10);
+            --shadow-lg: 0 20px 45px rgba(11, 59, 46, .16);
+            --r: 22px
+        }
+
+        body.dark {
+            --pine: #134E3E;
+            --pine2: #185F4B;
+            --lake: #47A8AC;
+            --lake2: rgba(71, 168, 172, .16);
+            --lake-text: #9CE0E2;
+            --gold: #F0AA47;
+            --gold2: rgba(240, 170, 71, .16);
+            --gold-text: #F7C77C;
+            --gold-border: rgba(240, 170, 71, .35);
+            --mist: #0B1512;
+            --surface: #12211C;
+            --surface-soft: #172A24;
+            --ink: #EAF3F0;
+            --muted: #9AB0A9;
+            --line: #233831;
+            --pill-text: #C9DBD5;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            --shadow-lg: 0 20px 45px rgba(0, 0, 0, .50)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            background: var(--mist);
+            color: var(--ink);
+            line-height: 1.6;
+            transition: background-color .25s, color .25s
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: 0
+        }
+
+        img {
+            display: block;
+            width: 100%
+        }
+
+        section {
+            padding: 64px 5%
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 0 auto
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            line-height: 1.15;
+            letter-spacing: -.02em
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold2);
+            color: var(--gold-text);
+            border: 1px solid var(--gold-border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .eyebrow i {
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: inline-block
+        }
+
+        .sec-head {
+            max-width: 680px;
+            margin: 0 auto 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px
+        }
+
+        .sec-head p {
+            color: var(--muted)
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 59, 46, .92);
+            backdrop-filter: blur(14px);
+            color: #fff;
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12)
+        }
+
+        body.dark header {
+            background: rgba(10, 20, 17, .92)
+        }
+
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: -.03em;
+            margin-right: auto
+        }
+
+        .logo span {
+            color: var(--gold)
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: #DCE8E5
+        }
+
+        nav a:hover {
+            color: #fff
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .22);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.15rem;
+            transition: .2s
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, .24);
+            transform: translateY(-1px)
+        }
+
+        .btn {
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .92rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .2s
+        }
+
+        .btn-pine {
+            background: var(--pine);
+            color: #fff
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #1A1200
+        }
+
+        .btn-white {
+            background: var(--surface);
+            color: var(--ink)
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1.5px solid var(--line)
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow)
+        }
+
+        #menuBtn {
+            display: none;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px
+        }
+
+        /* HERO */
+        .hero {
+            padding: 0;
+            background: linear-gradient(180deg, rgba(11, 59, 46, .82), rgba(11, 59, 46, .55)), url('./assets/hero.jpg') center/cover;
+            color: #fff;
+            text-align: center
+        }
+
+        body.dark .hero {
+            background: linear-gradient(180deg, rgba(7, 16, 13, .88), rgba(11, 26, 21, .72)), url('./assets/hero.jpg') center/cover
+        }
+
+        .hero-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 62px 5% 42px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            line-height: 1.02;
+            letter-spacing: -.04em;
+            margin: 18px 0 14px
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: normal
+        }
+
+        .hero p {
+            color: #E6EFED;
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 1.05rem
+        }
+
+        .search-card {
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+            margin: 28px auto 0;
+            text-align: left;
+            border: 1px solid var(--line)
+        }
+
+        .field label {
+            display: block;
+            font-size: .78rem;
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface-soft);
+            color: var(--ink);
+            font: inherit;
+            outline: none
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--lake)
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            font-size: .9rem
+        }
+
+        .stats b {
+            font-size: 1.15rem;
+            display: block
+        }
+
+        .stats div {
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .18);
+            backdrop-filter: blur(8px);
+            padding: 10px 18px;
+            border-radius: 999px
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px
+        }
+
+        .pill {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--pill-text)
+        }
+
+        .pill.active {
+            background: var(--pine);
+            color: #fff;
+            border-color: var(--pine)
+        }
+
+        .count {
+            text-align: center;
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 22px
+        }
+
+        .count b {
+            color: var(--ink)
+        }
+
+        /* GRID + MODERN CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s, box-shadow .25s;
+            animation: fadeUp .5s both
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg)
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .card-media {
+            position: relative;
+            height: 218px;
+            overflow: hidden;
+            background: var(--lake)
+        }
+
+        .card-media img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.06)
+        }
+
+        .card-media:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .05) 40%, rgba(0, 0, 0, .55))
+        }
+
+        .badge {
+            position: absolute;
+            z-index: 2;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, .94);
+            color: #0B3B2E;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .badge.gold {
+            background: var(--gold);
+            color: #1A1200;
+            left: auto;
+            right: 56px
+        }
+
+        .fav {
+            position: absolute;
+            z-index: 2;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .94);
+            color: #0B3B2E;
+            display: grid;
+            place-items: center;
+            font-size: 18px
+        }
+
+        .fav.active {
+            color: #E11D48
+        }
+
+        .media-bottom {
+            position: absolute;
+            z-index: 2;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, .16);
+            border: 1px solid rgba(255, 255, 255, .35);
+            color: #fff;
+            backdrop-filter: blur(8px);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 600
+        }
+
+        .card-body {
+            padding: 18px 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1
+        }
+
+        .meta {
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--lake)
+        }
+
+        .card-body h3 {
+            font-size: 1.28rem;
+            line-height: 1.2;
+            letter-spacing: -.02em
+        }
+
+        .card-body p.desc {
+            color: var(--muted);
+            font-size: .93rem;
+            flex: 1
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .tags span {
+            background: var(--lake2);
+            color: var(--lake-text);
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 600
+        }
+
+        .card-foot {
+            margin-top: 6px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .price {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -.03em
+        }
+
+        .price small {
+            font-size: .78rem;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .stars {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--gold)
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        /* NEW SECTIONS: SEASON, ITINERARIES, REVIEWS, PACKING, FAQ */
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .season-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow)
+        }
+
+        .season-card .when {
+            display: inline-block;
+            background: var(--lake2);
+            color: var(--lake-text);
+            font-size: .78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px
+        }
+
+        .season-card h3 {
+            margin-bottom: 8px
+        }
+
+        .season-card p {
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .itinerary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .itin-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .itin-card p {
+            color: var(--muted);
+            font-size: .92rem;
+            flex: 1
+        }
+
+        .itin-stops {
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--lake)
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .review-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .review-card p {
+            color: var(--muted);
+            font-size: .93rem;
+            flex: 1
+        }
+
+        .review-author {
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        .review-author span {
+            display: block;
+            font-weight: 500;
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .packing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px
+        }
+
+        .pack-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow)
+        }
+
+        .pack-box h3 {
+            margin-bottom: 10px
+        }
+
+        .pack-box ul {
+            margin-left: 18px;
+            color: var(--muted);
+            display: grid;
+            gap: 6px;
+            font-size: .93rem
+        }
+
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: grid;
+            gap: 12px
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            background: var(--surface);
+            color: var(--ink);
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: .98rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .faq-a {
+            padding: 0 20px 16px;
+            color: var(--muted);
+            font-size: .93rem;
+            display: none
+        }
+
+        .faq-item.open .faq-a {
+            display: block
+        }
+
+        /* INFO */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .info {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px
+        }
+
+        .info span {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--gold2);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            margin-bottom: 12px
+        }
+
+        .info h3 {
+            margin-bottom: 6px
+        }
+
+        .info p {
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .step {
+            background: var(--pine);
+            color: #fff;
+            border-radius: 22px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        .step b {
+            font-size: 2.2rem;
+            color: var(--gold);
+            display: block
+        }
+
+        .step h3 {
+            margin: 6px 0
+        }
+
+        .step p {
+            color: #CBDCD7;
+            font-size: .93rem
+        }
+
+        /* BOOKING */
+        #booking {
+            background: var(--pine);
+            color: #fff;
+            border-radius: 28px;
+            margin: 0 5% 64px;
+            padding: 38px;
+            border: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 26px;
+            align-items: start
+        }
+
+        .book-grid h2 {
+            font-size: 2rem
+        }
+
+        .book-grid p {
+            color: #CBDCD7;
+            margin: 10px 0 18px
+        }
+
+        #bookingForm {
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            border: 1px solid var(--line)
+        }
+
+        #bookingForm .full {
+            grid-column: 1/-1
+        }
+
+        #total {
+            background: var(--mist);
+            border-left: 6px solid var(--gold);
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 800
+        }
+
+        .checklist {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+            color: #E6EFED
+        }
+
+        /* DIALOG / FOOTER */
+        dialog {
+            margin: auto;
+            width: min(560px, 92%);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 26px;
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: var(--shadow-lg)
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .65)
+        }
+
+        dialog h3 {
+            font-size: 1.5rem;
+            margin: 6px 0
+        }
+
+        dialog p {
+            color: var(--muted)
+        }
+
+        dialog ul {
+            margin: 12px 0 0 18px
+        }
+
+        footer {
+            background: var(--pine);
+            color: #DCE8E5;
+            text-align: center;
+            padding: 38px 5%;
+            border-top: 4px solid var(--gold)
+        }
+
+        footer form {
+            display: flex;
+            gap: 10px;
+            max-width: 440px;
+            margin: 16px auto
+        }
+
+        footer input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: 0;
+            background: var(--surface);
+            color: var(--ink)
+        }
+
+        .empty {
+            text-align: center;
+            background: var(--surface);
+            border: 1px dashed var(--line);
+            border-radius: 20px;
+            padding: 36px;
+            grid-column: 1/-1
+        }
+
+        @media(max-width:950px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .season-grid,
+            .itinerary-grid,
+            .review-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .search-card {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .search-card .btn {
+                grid-column: 1/-1
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            nav {
+                display: none
+            }
+
+            nav.open {
+                display: flex;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: var(--pine);
+                padding: 18px 5%;
+                flex-direction: column
+            }
+
+            #menuBtn {
+                display: block
+            }
+
+            .grid,
+            .steps,
+            .season-grid,
+            .itinerary-grid,
+            .review-grid,
+            .packing-grid {
+                grid-template-columns: 1fr
+            }
+
+            .search-card {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 48px 5%
+            }
+
+            #bookingForm {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="#">Travel<span>Pak</span></a>
+        <nav id="menu">
+            <a href="#destinations">Destinations</a>
+            <a href="#seasons">Seasons</a>
+            <a href="#itineraries">Itineraries</a>
+            <a href="#why">Why Us</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQ</a>
+            <a href="#booking">Booking</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark mode" title="Switch Light / Dark Mode">🌙</button>
+        <a class="btn btn-gold" href="#booking">Plan My Trip →</a>
+        <button id="menuBtn" aria-label="Menu">☰</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner"><span class="eyebrow"
+                style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Pakistan •
+                Curated Trips</span>
+            <h1>Explore the Beauty<br>of <em>Pakistan</em></h1>
+            <p>Mountains, lakes, heritage and beaches — handpicked trips with local guides, honest prices and easy
+                booking.</p>
+            <div class="search-card">
+                <div class="field"><label>Search destination</label><input id="search"
+                        placeholder="Hunza, Skardu, Lahore..."></div>
+                <div class="field"><label>Sort by</label><select id="sort">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="az">Name: A to Z</option>
+                        <option value="za">Name: Z to A</option>
+                        <option value="days">Shortest Trip</option>
+                    </select></div>
+                <div class="field"><label>Travellers</label><select id="quickPeople">
+                        <option>2</option>
+                        <option>1</option>
+                        <option>4</option>
+                        <option>6</option>
+                        <option>8</option>
+                    </select></div><button class="btn btn-pine"
+                    onclick="document.getElementById('destinations').scrollIntoView()">Search</button>
+            </div>
+            <div class="stats">
+                <div><b>12+ Destinations</b>Across Pakistan</div>
+                <div><b>★ 4.8 / 5</b>Traveller rating</div>
+                <div><b>5,000+ Travellers</b>Travelled with us</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations">
+        <div class="wrap">
+            <div class="sec-head"><span class="eyebrow"><i></i> Destinations</span>
+                <h2>Where do you want to go next?</h2>
+                <p>Filter by vibe, search by name or province, and book in one tap.</p>
+            </div>
+            <div class="toolbar">
+                <button class="pill filter active" onclick="setGroup('all', this)">All</button>
+                <button class="pill filter" onclick="setGroup('northern', this)">🏔 Northern</button>
+                <button class="pill filter" onclick="setGroup('heritage', this)">🏛 Heritage</button>
+                <button class="pill filter" onclick="setGroup('coastal', this)">🏖 Coastal</button>
+                <button class="pill filter" onclick="setGroup('city', this)">🏙 City</button>
+            </div>
+            <p class="count" id="count"></p>
+            <div class="grid" id="cards"></div>
+            <div id="noResults" class="empty" hidden>
+                <h3>No destinations found 😔</h3>
+                <p>Try another search or reset filters.</p><br><button class="btn btn-pine"
+                    onclick="resetFilters()">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDED SECTION 1: BEST TIME TO TRAVEL -->
+    <section id="seasons" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow"><i></i> Seasonal Guide</span>
+                <h2>Best time to travel across Pakistan</h2>
+                <p>Match your trip dates to the weather so every valley, fort, and shoreline shines.</p>
+            </div>
+            <div class="season-grid">
+                <div class="season-card">
+                    <span class="when">Apr – Oct</span>
+                    <h3>Northern Valleys & Peaks</h3>
+                    <p>Ideal for Hunza Valley, Skardu & Shangrila, Fairy Meadows, and Swat & Kalam with clear roads and green alpine meadows.</p>
+                </div>
+                <div class="season-card">
+                    <span class="when">Oct – Mar</span>
+                    <h3>Heritage & Cultural Cities</h3>
+                    <p>Crisp, pleasant weather for Lahore Heritage, Mohenjo-daro, Makli & Thatta, Ranikot Fort, and Sukkur & Rohri.</p>
+                </div>
+                <div class="season-card">
+                    <span class="when">Nov – Mar</span>
+                    <h3>Coast & Hill Retreats</h3>
+                    <p>Cooler breezes make Hingol & Kund Malir, Keenjhar Lake, and Gorakh Hill comfortable for road trips and camping.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDED SECTION 2: CURATED ITINERARIES -->
+    <section id="itineraries" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow"><i></i> Curated Routes</span>
+                <h2>Popular multi-stop trip ideas</h2>
+                <p>Jump straight into a favourite destination from a classic regional route.</p>
+            </div>
+            <div class="itinerary-grid">
+                <div class="itin-card">
+                    <h3>High Peaks & Lakes Circuit</h3>
+                    <div class="itin-stops">Hunza Valley • Skardu & Shangrila • Fairy Meadows</div>
+                    <p>Experience glacial lakes, high mountain passes, and iconic viewpoints across Gilgit-Baltistan.</p>
+                    <button class="btn btn-outline" onclick="book('Hunza Valley')">Book Starting With Hunza →</button>
+                </div>
+                <div class="itin-card">
+                    <h3>Indus & Heritage Trail</h3>
+                    <div class="itin-stops">Sukkur & Rohri • Mohenjo-daro • Makli & Thatta • Ranikot Fort</div>
+                    <p>Trace centuries of history, river bridges, ancient ruins, and grand fort walls across Sindh.</p>
+                    <button class="btn btn-outline" onclick="book('Mohenjo-daro')">Book Starting With Mohenjo-daro →</button>
+                </div>
+                <div class="itin-card">
+                    <h3>Coastal & Lake Getaway</h3>
+                    <div class="itin-stops">Hingol & Kund Malir • Keenjhar Lake</div>
+                    <p>Unwind by calm waters and dramatic coastal highways with easy weekend-friendly departures.</p>
+                    <button class="btn btn-outline" onclick="book('Hingol & Kund Malir')">Book Coastal Escape →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head"><span class="eyebrow"><i></i> Why TravelPak</span>
+                <h2>Travel made simple & safe</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info"><span>🧭</span>
+                    <h3>Local Guides</h3>
+                    <p>Guides who actually live there — stories, food and hidden spots.</p>
+                </div>
+                <div class="info"><span>💰</span>
+                    <h3>Honest Prices</h3>
+                    <p>No hidden charges. What you see is what you pay.</p>
+                </div>
+                <div class="info"><span>🛡</span>
+                    <h3>Safe Travel</h3>
+                    <p>Verified transport, stays and 24/7 trip support.</p>
+                </div>
+                <div class="info"><span>⚡</span>
+                    <h3>Easy Booking</h3>
+                    <p>Pick a place, choose people, get instant estimate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how" style="padding-top:0">
+        <div class="wrap">
+            <div class="steps">
+                <div class="step"><b>01</b>
+                    <h3>Choose</h3>
+                    <p>Browse destinations and compare prices, duration and highlights.</p>
+                </div>
+                <div class="step"><b>02</b>
+                    <h3>Book</h3>
+                    <p>Fill the booking form and see your total instantly.</p>
+                </div>
+                <div class="step"><b>03</b>
+                    <h3>Travel</h3>
+                    <p>Pack your bags. We handle transport, stay and guide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDED SECTION 3: TRAVELLER REVIEWS -->
+    <section id="reviews" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow"><i></i> Traveller Stories</span>
+                <h2>Loved by travellers across Pakistan</h2>
+            </div>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">★ 5.0</div>
+                    <p>"Our Hunza & Attabad Lake trip ran smoothly from start to finish. Transparent pricing and helpful local guides."</p>
+                    <div class="review-author">Bilal Ahmed<span>Departed from Lahore</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★ 4.9</div>
+                    <p>"Great weekend trip to Hingol & Kund Malir. The estimate matched the final cost with zero surprises."</p>
+                    <div class="review-author">Hina Tariq<span>Departed from Karachi</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★ 4.8</div>
+                    <p>"Exploring Sukkur, Mohenjo-daro, and Thatta was effortless. Easy booking and well-paced stops."</p>
+                    <div class="review-author">Usman Memon<span>Departed from Sukkur</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDED SECTION 4: PACKING CHECKLIST -->
+    <section id="packing" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow"><i></i> Trip Prep</span>
+                <h2>Quick packing essentials</h2>
+            </div>
+            <div class="packing-grid">
+                <div class="pack-box">
+                    <h3>🏔 Mountains & Hill Stations</h3>
+                    <ul>
+                        <li>Layered warm jackets and fleece, even in summer evenings</li>
+                        <li>Comfortable grip shoes for trails, forts, and jeep tracks</li>
+                        <li>Lip balm, sunscreen, sunglasses, and a reusable water bottle</li>
+                        <li>Power bank and basic personal medicines</li>
+                    </ul>
+                </div>
+                <div class="pack-box">
+                    <h3>🏛 Heritage, Lakes & Coast</h3>
+                    <ul>
+                        <li>Breathable clothes and a sun hat for daytime sightseeing</li>
+                        <li>Sandals or slip-on shoes for lakeside and beach areas</li>
+                        <li>Light shawl or windbreaker for breezy coastal evenings</li>
+                        <li>Valid CNIC / ID card and travel date confirmation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADDED SECTION 5: FAQ -->
+    <section id="faq" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="eyebrow"><i></i> Help & Info</span>
+                <h2>Frequently asked questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item" id="faq-0">
+                    <button class="faq-q" onclick="toggleFaq(0)"><span>When does the Karachi supplement apply?</span><span id="faq-icon-0">+</span></button>
+                    <div class="faq-a">A PKR 10,000 per person supplement is added automatically when you select Karachi as your departure city for destinations outside Sindh.</div>
+                </div>
+                <div class="faq-item" id="faq-1">
+                    <button class="faq-q" onclick="toggleFaq(1)"><span>Can I change the number of travellers after checking a price?</span><span id="faq-icon-1">+</span></button>
+                    <div class="faq-a">Yes. You can adjust travellers in the hero quick selector or directly inside the booking form and see the estimated total update right away.</div>
+                </div>
+                <div class="faq-item" id="faq-2">
+                    <button class="faq-q" onclick="toggleFaq(2)"><span>What is the cancellation policy?</span><span id="faq-icon-2">+</span></button>
+                    <div class="faq-a">Free cancellation is available up to 48 hours before your scheduled departure date.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="book-grid">
+            <div><span class="eyebrow">Book Your Trip</span>
+                <h2>Plan your trip in 30 seconds</h2>
+                <p>Get an instant price estimate. This is a demo — nothing is sent yet.</p>
+                <ul class="checklist">
+                    <li>✓ Free cancellation up to 48 hours before</li>
+                    <li>✓ Karachi supplement only for non-Sindh trips</li>
+                    <li>✓ Group discounts on request</li>
+                </ul>
+            </div>
+            <form id="bookingForm">
+                <div class="field full"><label>Full Name</label><input id="fullName" required placeholder="Your name">
+                </div>
+                <div class="field"><label>Destination</label><select id="place"></select></div>
+                <div class="field"><label>Departure City</label><select id="city">
+                        <option>Karachi</option>
+                        <option>Lahore</option>
+                        <option>Islamabad</option>
+                        <option>Hyderabad</option>
+                        <option>Sukkur</option>
+                    </select></div>
+                <div class="field"><label>People</label><input id="people" type="number" min="1" value="2"></div>
+                <div class="field"><label>Travel Date</label><input type="date"></div>
+                <div id="total" class="full"></div><button class="btn btn-gold full" type="submit">Confirm Booking
+                    →</button>
+                <p id="confirmation" class="full" style="font-weight:700;color:var(--lake)"></p>
+            </form>
+        </div>
+    </section>
+
+    <dialog id="popup">
+        <p class="meta" id="popupMeta"></p>
+        <h3 id="popupTitle"></h3>
+        <p id="popupText"></p>
+        <ul id="popupList"></ul>
+        <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-outline" id="closeButton"
+                style="flex:1">Close</button><button class="btn btn-pine" id="popupBook" style="flex:1">Book This
+                Trip</button></div>
+    </dialog>
+
+    <footer>
+        <h3 style="color:#fff">TravelPak — Explore Pakistan</h3>
+        <p>Get new trips & offers in your inbox.</p>
+        <form id="newsletter"><input type="email" required placeholder="Your email"><button
+                class="btn btn-gold">Subscribe</button></form>
+        <p id="newsletterMessage"></p>
+        <p style="font-size:.85rem;margin-top:14px">© 2026 TravelPak • Made with ❤️ in Pakistan</p>
+    </footer>
+
+    <script>
+        const places = [
+            { name: "Hunza Valley", group: "northern", province: "Gilgit-Baltistan", days: 5, duration: "5 Days / 4 Nights", season: "Apr - Oct", price: 28500, img: "./assets/gilgit-hunza-valley.jpg", text: "Witness Rakaposhi view point, cruise across turquoise Attabad Lake, and explore historic Baltit & Altit Forts surrounded by 7,000m peaks.", highlights: "Rakaposhi Viewpoint,Attabad Lake Boating,Baltit & Altit Forts,Passu Cones,Khunjerab Pass", rating: "4.9" },
+            { name: "Skardu & Shangrila", group: "northern", province: "Gilgit-Baltistan", days: 6, duration: "6 Days / 5 Nights", season: "May - Oct", price: 34000, img: "./assets/gilgit-skardu.jpg", text: "Visit Upper Kachura Lake, Lower Kachura (Shangrila), Shigar Fort, and the vast alpine plains of Deosai National Park.", highlights: "Shangrila Resort,Upper Kachura Lake,Deosai Plains,Shigar Fort,Sarfaranga Cold Desert", rating: "4.9" },
+            { name: "Swat & Kalam", group: "northern", province: "Khyber Pakhtunkhwa", days: 3, duration: "3 Days / 2 Nights", season: "All Year Round", price: 16500, img: "./assets/khyber-swat.jpg", text: "Enjoy chairlifts and zip-lining in Malam Jabba, riverside stays in Kalam, and scenic 4x4 jeep rides to Mahodand Lake.", highlights: "Malam Jabba Ski Resort,Kalam Forest,Mahodand Lake 4x4 Jeep Ride,Bahrain Riverside", rating: "4.8" },
+            { name: "Lahore Heritage", group: "heritage", province: "Punjab", days: 2, duration: "2 Days / 1 Night", season: "Oct - Mar", price: 12000, img: "./assets/lahore.jpg", text: "Guided cultural walk through Badshahi Mosque, Lahore Fort, Wazir Khan Mosque, and an authentic Fort Road dinner.", highlights: "Badshahi Mosque,Lahore Fort (Shahi Qila),Wazir Khan Mosque,Wagah Border Ceremony,Food Street", rating: "4.8" },
+            { name: "Hingol & Kund Malir", group: "coastal", province: "Balochistan", days: 2, duration: "2 Days / 1 Night", season: "Nov - Mar", price: 9500, img: "./assets/balochistan.jpg", text: "Drive along the scenic Makran Coastal Highway, see the Princess of Hope rock formation, and camp under the stars.", highlights: "Makran Coastal Highway,Kund Malir Beach,Princess of Hope,Buzi Pass,Stargazing & Beach Bonfire", rating: "4.7" },
+            { name: "Fairy Meadows", group: "northern", province: "Gilgit-Baltistan", days: 5, duration: "5 Days / 4 Nights", season: "May - Sep", price: 31000, img: "./assets/gilgit-baltistan.jpg", text: "Experience a thrilling jeep track, stay in cozy wooden huts, and trek to Beyal Camp facing the 9th highest peak on Earth.", highlights: "Raikot Bridge Jeep Track,Wooden Cottages,Nanga Parbat Base View,Beyal Camp Trek", rating: "4.8" },
+            { name: "Mohenjo-daro", group: "heritage", province: "Sindh", days: 2, duration: "2 Days / 1 Night", season: "Nov - Feb", price: 14000, img: "./assets/moenjodaro.jpg", text: "Walk through the ancient Indus Valley city in Larkana district.", highlights: "Great Bath,Stupa mound,Site museum", rating: "4.7" },
+            { name: "Makli & Thatta", group: "heritage", province: "Sindh", days: 1, duration: "1 Day", season: "Nov - Feb", price: 6500, img: "./assets/thatta.jpg", text: "See the historic Makli necropolis and the Shah Jahan Mosque.", highlights: "Makli tombs,Shah Jahan Mosque", rating: "4.6" },
+            { name: "Keenjhar Lake", group: "coastal", province: "Sindh", days: 1, duration: "1 Day", season: "Nov - Feb", price: 5500, img: "./assets/keenjhar lake.jpg", text: "Boating and a relaxed day at a large lake near Thatta.", highlights: "Boating,Noori Jam Tamachi shrine", rating: "4.5" },
+            { name: "Ranikot Fort", group: "heritage", province: "Sindh", days: 2, duration: "2 Days / 1 Night", season: "Nov - Feb", price: 11000, img: "./assets/ranikot.jpg", text: "Explore the huge fort walls in the hills of Jamshoro district.", highlights: "Sann Gate,Fort walls,Mountain views", rating: "4.6" },
+            { name: "Gorakh Hill", group: "northern", province: "Sindh", days: 2, duration: "2 Days / 1 Night", season: "Nov - Feb", price: 13500, img: "./assets/gorakhhill.jpg", text: "A cool hill station in the Kirthar range of Dadu district.", highlights: "Sunset point,Stargazing,Jeep ride", rating: "4.6" },
+            { name: "Sukkur & Rohri", group: "heritage", province: "Sindh", days: 2, duration: "2 Days / 1 Night", season: "Nov - Feb", price: 10000, img: "./assets/suk&roh.jpg", text: "Visit the Indus riverside, its famous bridges and old landmarks.", highlights: "Lansdowne Bridge,Sukkur Barrage,Sadhu Bela", rating: "4.5" }
+        ];
+
+        let group = "all";
+        let favs = [];
+        let selectedTrip = "";
+
+        function updateThemeButton() {
+            const isDark = document.body.classList.contains("dark");
+            const btn = document.getElementById("themeToggle");
+            btn.textContent = isDark ? "☀️" : "🌙";
+            btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+            btn.title = isDark ? "Switch to Light Mode (Sun)" : "Switch to Dark Mode (Moon)";
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark");
+            localStorage.setItem("travelpak_theme", isDark ? "dark" : "light");
+            updateThemeButton();
+        }
+
+        if (localStorage.getItem("travelpak_theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+        updateThemeButton();
+
+        function toggleFaq(index) {
+            const item = document.getElementById("faq-" + index);
+            const isOpen = item.classList.toggle("open");
+            document.getElementById("faq-icon-" + index).textContent = isOpen ? "−" : "+";
+        }
+
+        function showCards() {
+            const text = document.getElementById("search").value.toLowerCase().trim();
+            const sort = document.getElementById("sort").value;
+
+            let list = [...places].filter(p =>
+                (group === "all" || p.group === group) &&
+                (p.name + " " + p.province).toLowerCase().includes(text)
+            );
+
+            if (sort === "low") list.sort((a, b) => a.price - b.price);
+            if (sort === "high") list.sort((a, b) => b.price - a.price);
+            if (sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+            if (sort === "za") list.sort((a, b) => b.name.localeCompare(a.name));
+            if (sort === "days") list.sort((a, b) => a.days - b.days);
+            if (sort === "featured") list.sort((a, b) => b.price - a.price);
+
+            document.getElementById("count").innerHTML = `Showing <b>${list.length}</b> destinations ${group !== "all" ? `in <b>${group}</b>` : ""}`;
+
+            document.getElementById("cards").innerHTML = list.map((p, i) => `
+                <article class="card" style="animation-delay:${i * 40}ms">
+                    <div class="card-media">
+                        <img src="${p.img}" onerror="this.onerror=null;this.src='./assets/hero.jpg'" alt="${p.name}" loading="lazy">
+                        <span class="badge">${p.group}</span>
+                        ${p.price >= 38000 ? '<span class="badge gold">★ Featured</span>' : ''}
+                        <button class="fav ${favs.includes(p.name) ? 'active' : ''}" onclick="toggleFav('${p.name}')">${favs.includes(p.name) ? '♥' : '♡'}</button>
+                        <div class="media-bottom">
+                            <span class="chip">📍 ${p.province}</span>
+                            <span class="chip">🕒 ${p.duration}</span>
+                            <span class="chip">🌤 Best: ${p.season}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="meta">${p.province} • ${p.season}</div>
+                        <h3>${p.name}</h3>
+                        <p class="desc">${p.text}</p>
+                        <div class="tags">${p.highlights.split(",").map(h => `<span>${h.trim()}</span>`).join("")}</div>
+                        <div class="card-foot">
+                            <div class="price">PKR ${p.price.toLocaleString()}<small> / person</small></div>
+                            <div class="stars">★ ${p.rating}</div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" onclick="showPopup('${p.name}')">View Details</button>
+                            <button class="btn btn-pine" onclick="book('${p.name}')">Book Now →</button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            document.getElementById("noResults").hidden = list.length > 0;
+        }
+
+        function setGroup(newGroup, btn) {
+            group = newGroup;
+            document.querySelector(".filter.active").classList.remove("active");
+            btn.classList.add("active");
+            showCards();
+        }
+
+        function toggleFav(name) {
+            favs = favs.includes(name) ? favs.filter(item => item !== name) : [...favs, name];
+            showCards();
+        }
+
+        function showTotal() {
+            const placeName = document.getElementById("place").value;
+            const p = places.filter(x => x.name === placeName)[0];
+            const extra = document.getElementById("city").value === "Karachi" && p.province !== "Sindh" ? 10000 : 0;
+            const people = Math.max(1, Number(document.getElementById("people").value) || 1);
+            const totalAmount = (p.price + extra) * people;
+
+            document.getElementById("total").textContent =
+                "Estimated total: PKR " + totalAmount.toLocaleString() +
+                (extra ? " (includes PKR 10,000 per person from Karachi)" : "");
+        }
+
+        function book(name) {
+            document.getElementById("place").value = name;
+            showTotal();
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function showPopup(name) {
+            const p = places.filter(x => x.name === name)[0];
+            selectedTrip = name;
+            document.getElementById("popupMeta").textContent = p.province + " | " + p.duration + " | Best: " + p.season;
+            document.getElementById("popupTitle").textContent = p.name;
+            document.getElementById("popupText").textContent = p.text + " — Price: PKR " + p.price.toLocaleString() + " per person.";
+            document.getElementById("popupList").innerHTML = p.highlights.split(",").map(h => "<li>" + h.trim() + "</li>").join("");
+            document.getElementById("popup").showModal();
+        }
+
+        function resetFilters() {
+            group = "all";
+            document.getElementById("search").value = "";
+            document.querySelectorAll(".filter").forEach((b, index) => b.classList.toggle("active", index === 0));
+            showCards();
+        }
+
+        document.getElementById("search").addEventListener("input", showCards);
+        document.getElementById("sort").addEventListener("change", showCards);
+        document.getElementById("place").addEventListener("input", showTotal);
+        document.getElementById("city").addEventListener("input", showTotal);
+        document.getElementById("people").addEventListener("input", showTotal);
+
+        document.getElementById("closeButton").addEventListener("click", () => document.getElementById("popup").close());
+        document.getElementById("popupBook").addEventListener("click", () => {
+            document.getElementById("popup").close();
+            book(selectedTrip);
+        });
+
+        document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("menu").classList.toggle("open"));
+
+        document.getElementById("bookingForm").addEventListener("submit", e => {
+            e.preventDefault();
+            document.getElementById("confirmation").textContent = "Shukriya, " + document.getElementById("fullName").value + "! This is a demo, so nothing was sent yet.";
+        });
+
+        document.getElementById("newsletter").addEventListener("submit", e => {
+            e.preventDefault();
+            document.getElementById("newsletterMessage").textContent = "Demo only: your email was not saved.";
+        });
+
+        document.getElementById("quickPeople").addEventListener("change", () => {
+            document.getElementById("people").value = document.getElementById("quickPeople").value;
+            showTotal();
+        });
+
+        document.getElementById("place").innerHTML = places.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+        showCards();
+        showTotal();
+    </script>
+</body>
+
+</html>
